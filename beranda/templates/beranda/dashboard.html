@@ -5,153 +5,289 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Dashboard Statistik - HOMEINTEL</title>
 
+    <!-- Google Fonts: Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Chart.js -->
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
     <style>
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --primary-light: #eff6ff;
+            --accent: #0ea5e9;
+            --dark: #0f172a;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --bg-body: #f8fafc;
+            --border-color: #e2e8f0;
+        }
+
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            font-family: Arial, sans-serif;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            scroll-behavior: smooth;
         }
 
         body {
-            background: #f5f7fb;
-            color: #1e293b;
+            background-color: var(--bg-body);
+            background-image: radial-gradient(circle at top right, #dbeafe 0%, transparent 40%),
+                              radial-gradient(circle at bottom left, #e0f2fe 0%, transparent 35%);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
         }
 
+        /* --- NAVBAR --- */
         nav {
-            background: white;
-            padding: 22px 8%;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.88);
+            backdrop-filter: blur(12px);
+            padding: 18px 8%;
             display: flex;
             justify-content: space-between;
             align-items: center;
+            border-bottom: 1px solid rgba(226, 232, 240, 0.8);
         }
 
         .logo {
-            color: #2563eb;
-            font-size: 25px;
-            font-weight: bold;
+            color: var(--dark);
+            font-size: 24px;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+        }
+
+        .logo span {
+            color: var(--primary);
         }
 
         .nav-links {
             display: flex;
             align-items: center;
-            gap: 25px;
+            gap: 28px;
         }
 
         nav a {
-            color: #475569;
+            color: var(--text-muted);
             text-decoration: none;
             font-size: 14px;
+            font-weight: 600;
+            transition: color 0.2s ease;
+            position: relative;
         }
 
-        nav a:hover {
-            color: #2563eb;
+        nav a:hover, nav a.active {
+            color: var(--primary);
         }
 
+        nav a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -4px;
+            left: 0;
+            background-color: var(--primary);
+            transition: width 0.3s ease;
+        }
+
+        nav a:hover::after, nav a.active::after {
+            width: 100%;
+        }
+
+        /* --- MAIN CONTAINER --- */
         .container {
             max-width: 1150px;
-            margin: 45px auto;
+            width: 100%;
+            margin: 45px auto 70px;
             padding: 0 20px;
+            flex: 1;
         }
 
         .heading {
-            margin-bottom: 30px;
+            margin-bottom: 32px;
+            animation: fadeInUp 0.6s ease-out;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background-color: var(--primary-light);
+            color: var(--primary);
+            padding: 6px 14px;
+            border-radius: 50px;
+            font-size: 12px;
+            font-weight: 700;
+            margin-bottom: 12px;
+            border: 1px solid #bfdbfe;
         }
 
         .heading h1 {
-            font-size: 32px;
-            margin-bottom: 10px;
+            font-size: 34px;
+            font-weight: 800;
+            color: var(--dark);
+            letter-spacing: -0.6px;
+            margin-bottom: 8px;
+        }
+
+        .heading h1 span {
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
         }
 
         .heading p {
-            color: #64748b;
+            color: var(--text-muted);
+            font-size: 15px;
+            line-height: 1.6;
         }
 
+        /* --- STATS CARDS --- */
         .stats-container {
             display: grid;
             grid-template-columns: repeat(4, 1fr);
-            gap: 20px;
+            gap: 22px;
+            animation: fadeInUp 0.7s ease-out;
         }
 
         .stat-card {
             background: white;
-            padding: 25px;
-            border-radius: 12px;
-            box-shadow: 0 5px 20px rgba(0,0,0,0.04);
+            padding: 26px 24px;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px -15px rgba(15, 23, 42, 0.08);
+            border: 1px solid var(--border-color);
+            transition: all 0.25s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-4px);
+            border-color: #bfdbfe;
+            box-shadow: 0 20px 40px -15px rgba(37, 99, 235, 0.14);
+        }
+
+        .stat-label {
+            display: inline-block;
+            font-size: 11.5px;
+            font-weight: 700;
+            color: var(--primary);
+            background-color: var(--primary-light);
+            padding: 4px 10px;
+            border-radius: 8px;
+            margin-bottom: 12px;
         }
 
         .stat-card p {
-            color: #64748b;
-            font-size: 14px;
-            margin-bottom: 15px;
+            color: var(--text-muted);
+            font-size: 13.5px;
+            font-weight: 600;
+            margin-bottom: 8px;
         }
 
         .stat-card h2 {
-            color: #2563eb;
-            font-size: 25px;
+            color: var(--dark);
+            font-size: 26px;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            font-variant-numeric: tabular-nums;
         }
 
+        /* --- CHARTS --- */
         .chart-container {
             display: grid;
             grid-template-columns: 1fr 1fr;
-            gap: 20px;
-            margin-top: 30px;
+            gap: 24px;
+            margin-top: 28px;
+            animation: fadeInUp 0.8s ease-out;
         }
 
         .chart-card {
             background: white;
-            padding: 25px;
-            border-radius: 12px;
-            box-shadow: 0 5px 20px rgba(0,0,0,0.04);
+            padding: 28px;
+            border-radius: 22px;
+            box-shadow: 0 20px 45px -15px rgba(15, 23, 42, 0.08);
+            border: 1px solid var(--border-color);
             min-width: 0;
         }
 
         .chart-card h2 {
             font-size: 18px;
-            margin-bottom: 10px;
+            font-weight: 800;
+            color: var(--dark);
+            margin-bottom: 6px;
+            letter-spacing: -0.3px;
         }
 
         .chart-card p {
-            color: #64748b;
+            color: var(--text-muted);
             font-size: 13px;
-            margin-bottom: 20px;
+            margin-bottom: 22px;
+            line-height: 1.5;
         }
 
         .chart-wrapper {
             position: relative;
-            height: 300px;
+            height: 310px;
         }
 
+        /* --- INFO CARD --- */
         .info-card {
             background: white;
-            padding: 30px;
-            margin-top: 30px;
-            border-radius: 12px;
-            box-shadow: 0 5px 20px rgba(0,0,0,0.04);
+            padding: 32px;
+            margin-top: 28px;
+            border-radius: 22px;
+            box-shadow: 0 20px 45px -15px rgba(15, 23, 42, 0.08);
+            border: 1px solid var(--border-color);
+            animation: fadeInUp 0.85s ease-out;
         }
 
         .info-card h2 {
-            margin-bottom: 15px;
+            font-size: 20px;
+            font-weight: 800;
+            color: var(--dark);
+            margin-bottom: 12px;
+            letter-spacing: -0.3px;
         }
 
-        .info-card p {
-            color: #64748b;
-            line-height: 1.8;
+        .info-card > p {
+            color: var(--text-muted);
+            font-size: 14.5px;
+            line-height: 1.75;
         }
 
         .note {
             margin-top: 20px;
-            padding: 15px;
-            background: #eff6ff;
-            border-radius: 8px;
-            color: #475569;
-            line-height: 1.6;
+            padding: 15px 18px;
+            background: var(--primary-light);
+            border: 1px solid #dbeafe;
+            border-radius: 12px;
+            color: var(--text-muted);
+            line-height: 1.65;
             font-size: 13px;
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
         }
 
-        @media (max-width: 850px) {
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(16px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 900px) {
             .stats-container {
                 grid-template-columns: repeat(2, 1fr);
             }
@@ -164,19 +300,30 @@
         @media (max-width: 768px) {
             nav {
                 flex-direction: column;
-                gap: 18px;
+                gap: 15px;
+                padding: 16px 5%;
             }
 
             .nav-links {
                 flex-wrap: wrap;
                 justify-content: center;
-                gap: 15px;
+                gap: 16px;
+            }
+
+            .heading h1 {
+                font-size: 28px;
             }
         }
 
-        @media (max-width: 500px) {
+        @media (max-width: 520px) {
             .stats-container {
                 grid-template-columns: 1fr;
+            }
+
+            .chart-card,
+            .info-card {
+                padding: 22px 18px;
+                border-radius: 18px;
             }
         }
     </style>
@@ -184,45 +331,57 @@
 
 <body>
 
+    <!-- NAVBAR -->
     <nav>
-        <div class="logo">HOMEINTEL.</div>
+        <a href="/" class="logo">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                <polyline points="9 22 9 12 15 12 15 22"></polyline>
+            </svg>
+            HOME<span>INTEL.</span>
+        </a>
 
         <div class="nav-links">
             <a href="/">Beranda</a>
             <a href="{% url 'prediksi' %}">Prediksi</a>
-            <a href="{% url 'dashboard' %}">Dashboard</a>
+            <a href="{% url 'dashboard' %}" class="active">Dashboard</a>
             <a href="{% url 'riwayat' %}">Riwayat</a>
         </div>
     </nav>
 
+    <!-- MAIN CONTENT -->
     <main class="container">
 
         <div class="heading">
-            <h1>Dashboard Statistik</h1>
+            <div class="badge">Analitik Dataset Ames</div>
+            <h1>Dashboard <span>Statistik</span></h1>
             <p>
-                Ringkasan informasi data properti yang digunakan
-                dalam sistem HOMEINTEL.
+                Ringkasan informasi data properti yang digunakan dalam sistem HOMEINTEL.
             </p>
         </div>
 
         <div class="stats-container">
 
             <div class="stat-card">
+                <span class="stat-label">Total Sampel</span>
                 <p>Jumlah Data Rumah</p>
                 <h2>{{ jumlah_rumah }}</h2>
             </div>
 
             <div class="stat-card">
+                <span class="stat-label">Mean Price</span>
                 <p>Rata-rata Harga Rumah</p>
                 <h2>{{ rata_rata }}</h2>
             </div>
 
             <div class="stat-card">
+                <span class="stat-label">Max Price</span>
                 <p>Harga Tertinggi</p>
                 <h2>{{ harga_tertinggi }}</h2>
             </div>
 
             <div class="stat-card">
+                <span class="stat-label">Min Price</span>
                 <p>Harga Terendah</p>
                 <h2>{{ harga_terendah }}</h2>
             </div>
@@ -256,19 +415,18 @@
             <h2>Informasi Dataset</h2>
 
             <p>
-                HOMEINTEL menggunakan dataset House Prices
-                dari Ames, Iowa, Amerika Serikat. Dataset ini
-                berisi karakteristik rumah dan harga jualnya.
-                Data tersebut digunakan untuk analisis serta
-                pelatihan model prediksi harga rumah menggunakan
-                algoritma Random Forest Regression.
+                HOMEINTEL menggunakan dataset House Prices dari Ames, Iowa, Amerika Serikat. Dataset ini berisi karakteristik rumah dan harga jualnya. Data tersebut digunakan untuk analisis serta pelatihan model prediksi harga rumah menggunakan algoritma Random Forest Regression.
             </p>
 
             <div class="note">
-                Catatan: Harga ditampilkan dalam USD dan luas
-                properti menggunakan satuan square feet (sq ft).
-                Hasil analisis mengikuti karakteristik dataset
-                yang digunakan.
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0; margin-top: 1px;">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <line x1="12" y1="16" x2="12" y2="12"></line>
+                    <line x1="12" y1="8" x2="12.01" y2="8"></line>
+                </svg>
+                <span>
+                    Catatan: Harga ditampilkan dalam USD dan luas properti menggunakan satuan square feet (sq ft). Hasil analisis mengikuti karakteristik dataset yang digunakan.
+                </span>
             </div>
         </div>
 
@@ -306,8 +464,9 @@
                 datasets: [{
                     label: 'Rata-rata Harga Rumah (USD)',
                     data: dataKualitas,
-                    backgroundColor: '#3b82f6',
-                    borderRadius: 6
+                    backgroundColor: '#2563eb',
+                    hoverBackgroundColor: '#1d4ed8',
+                    borderRadius: 8
                 }]
             },
             options: {
@@ -316,18 +475,32 @@
                 plugins: {
                     legend: {
                         display: true
+                    },
+                    tooltip: {
+                        callbacks: {
+                            label: function(context) {
+                                const val = context.parsed.y || 0;
+                                return ' Rata-rata: $' + Number(val).toLocaleString('en-US');
+                            }
+                        }
                     }
                 },
                 scales: {
                     y: {
                         beginAtZero: true,
+                        grid: {
+                            color: '#f1f5f9'
+                        },
                         ticks: {
                             callback: function(value) {
-                                return '$' + value.toLocaleString('en-US');
+                                return '$' + Number(value).toLocaleString('en-US');
                             }
                         }
                     },
                     x: {
+                        grid: {
+                            display: false
+                        },
                         title: {
                             display: true,
                             text: 'Kualitas Rumah (1-10)'
@@ -346,22 +519,28 @@
                     label: 'Jumlah Rumah',
                     data: dataDistribusi,
                     backgroundColor: [
+                        '#1d4ed8',
                         '#2563eb',
                         '#3b82f6',
                         '#60a5fa',
                         '#93c5fd',
-                        '#bfdbfe',
-                        '#dbeafe'
+                        '#bfdbfe'
                     ],
-                    borderWidth: 1
+                    borderColor: '#ffffff',
+                    borderWidth: 2
                 }]
             },
             options: {
                 responsive: true,
                 maintainAspectRatio: false,
+                cutout: '58%',
                 plugins: {
                     legend: {
-                        position: 'bottom'
+                        position: 'bottom',
+                        labels: {
+                            padding: 16,
+                            usePointStyle: true
+                        }
                     }
                 }
             }

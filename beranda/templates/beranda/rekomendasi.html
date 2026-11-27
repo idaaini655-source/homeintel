@@ -5,200 +5,417 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Rekomendasi Rumah - HOMEINTEL</title>
 
+    <!-- Google Fonts: Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
     <style>
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --primary-light: #eff6ff;
+            --accent: #0ea5e9;
+            --dark: #0f172a;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --bg-body: #f8fafc;
+            --border-color: #e2e8f0;
+        }
+
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            font-family: Arial, sans-serif;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            scroll-behavior: smooth;
         }
 
         body {
-            background: #f5f7fb;
-            color: #1e293b;
+            background-color: var(--bg-body);
+            background-image: radial-gradient(circle at top right, #dbeafe 0%, transparent 40%),
+                              radial-gradient(circle at bottom left, #e0f2fe 0%, transparent 35%);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
         }
 
+        /* --- NAVBAR --- */
         nav {
-            background: white;
-            padding: 22px 8%;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.88);
+            backdrop-filter: blur(12px);
+            padding: 18px 8%;
             display: flex;
             justify-content: space-between;
             align-items: center;
+            border-bottom: 1px solid rgba(226, 232, 240, 0.8);
         }
 
         .logo {
-            color: #2563eb;
-            font-size: 25px;
-            font-weight: bold;
+            color: var(--dark);
+            font-size: 24px;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+        }
+
+        .logo span {
+            color: var(--primary);
         }
 
         .nav-links {
             display: flex;
-            gap: 25px;
+            align-items: center;
+            gap: 28px;
         }
 
         nav a {
-            color: #475569;
+            color: var(--text-muted);
             text-decoration: none;
             font-size: 14px;
+            font-weight: 600;
+            transition: color 0.2s ease;
+            position: relative;
         }
 
-        nav a:hover {
-            color: #2563eb;
+        nav a:hover, nav a.active {
+            color: var(--primary);
         }
 
+        nav a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -4px;
+            left: 0;
+            background-color: var(--primary);
+            transition: width 0.3s ease;
+        }
+
+        nav a:hover::after, nav a.active::after {
+            width: 100%;
+        }
+
+        /* --- MAIN CONTAINER --- */
         .container {
-            max-width: 1100px;
-            margin: 45px auto;
+            max-width: 1120px;
+            width: 100%;
+            margin: 45px auto 70px;
             padding: 0 20px;
+            flex: 1;
         }
 
         .heading {
             text-align: center;
-            margin-bottom: 30px;
+            margin-bottom: 32px;
+            animation: fadeInUp 0.6s ease-out;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background-color: var(--primary-light);
+            color: var(--primary);
+            padding: 6px 14px;
+            border-radius: 50px;
+            font-size: 12px;
+            font-weight: 700;
+            margin-bottom: 14px;
+            border: 1px solid #bfdbfe;
         }
 
         .heading h1 {
-            font-size: 32px;
-            margin-bottom: 12px;
+            font-size: 36px;
+            font-weight: 800;
+            color: var(--dark);
+            letter-spacing: -0.6px;
+            margin-bottom: 10px;
+        }
+
+        .heading h1 span {
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
         }
 
         .heading p {
-            color: #64748b;
-            line-height: 1.6;
+            color: var(--text-muted);
+            font-size: 15px;
+            line-height: 1.65;
+            max-width: 620px;
+            margin: 0 auto;
         }
 
+        /* --- CARDS --- */
         .form-card,
         .result-card {
             background: white;
-            padding: 30px;
-            border-radius: 14px;
-            box-shadow: 0 5px 20px rgba(0,0,0,0.04);
+            padding: 36px;
+            border-radius: 22px;
+            box-shadow: 0 20px 45px -15px rgba(15, 23, 42, 0.08);
+            border: 1px solid var(--border-color);
             margin-bottom: 30px;
+            animation: fadeInUp 0.75s ease-out;
+        }
+
+        .card-title-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 24px;
         }
 
         .form-card h2,
         .result-card h2 {
-            margin-bottom: 22px;
             font-size: 21px;
+            font-weight: 800;
+            color: var(--dark);
+            letter-spacing: -0.3px;
         }
 
         .form-grid {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
-            gap: 22px;
+            gap: 22px 24px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
         }
 
         .form-group label {
-            display: block;
-            font-weight: bold;
-            font-size: 14px;
-            margin-bottom: 9px;
+            margin-bottom: 8px;
+            font-weight: 700;
+            font-size: 13.5px;
+            color: var(--dark);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .label-hint {
+            font-size: 11.5px;
+            font-weight: 600;
+            color: var(--text-muted);
         }
 
         .form-group input {
             width: 100%;
-            padding: 13px;
-            border: 1px solid #cbd5e1;
-            border-radius: 7px;
+            padding: 13px 15px;
+            border: 1.5px solid var(--border-color);
+            border-radius: 10px;
             font-size: 15px;
+            color: var(--dark);
+            background-color: var(--bg-body);
+            transition: all 0.2s ease;
+        }
+
+        .form-group input::placeholder {
+            color: #94a3b8;
+            font-size: 13.5px;
+        }
+
+        .form-group input:hover {
+            border-color: #cbd5e1;
+            background-color: white;
         }
 
         .form-group input:focus {
             outline: none;
-            border-color: #2563eb;
+            background-color: white;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.12);
         }
 
-        button {
+        button[type="submit"] {
             width: 100%;
-            margin-top: 28px;
-            padding: 15px;
+            margin-top: 30px;
+            padding: 15px 24px;
             border: none;
-            border-radius: 8px;
-            background: #2563eb;
+            border-radius: 12px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
             color: white;
-            font-size: 16px;
-            font-weight: bold;
+            font-size: 15.5px;
+            font-weight: 700;
             cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            box-shadow: 0 10px 25px -5px rgba(37, 99, 235, 0.35);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
         }
 
-        button:hover {
-            background: #1d4ed8;
+        button[type="submit"]:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 30px -5px rgba(37, 99, 235, 0.45);
         }
 
+        button[type="submit"]:active {
+            transform: translateY(0);
+        }
+
+        /* --- RESULT & TABLE --- */
         .result-info {
-            color: #64748b;
+            color: var(--text-muted);
+            font-size: 14px;
             margin-bottom: 20px;
             line-height: 1.6;
         }
 
         .table-wrapper {
             overflow-x: auto;
+            border-radius: 14px;
+            border: 1px solid var(--border-color);
         }
 
         table {
             width: 100%;
             border-collapse: collapse;
-            min-width: 750px;
+            min-width: 780px;
         }
 
         th, td {
-            padding: 14px;
+            padding: 15px 16px;
             text-align: left;
-            border-bottom: 1px solid #e2e8f0;
+            border-bottom: 1px solid var(--border-color);
             font-size: 14px;
         }
 
         th {
-            background: #eff6ff;
-            color: #1e40af;
+            background: var(--primary-light);
+            color: var(--dark);
+            font-weight: 700;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            white-space: nowrap;
         }
 
-        tr:hover {
+        tbody tr {
+            transition: background-color 0.2s ease;
+        }
+
+        tbody tr:hover {
             background: #f8fafc;
         }
 
-        .price {
-            color: #2563eb;
-            font-weight: bold;
+        tbody tr:last-child td {
+            border-bottom: none;
         }
 
-        .empty {
-            padding: 20px;
-            background: #eff6ff;
-            color: #475569;
+        td {
+            color: var(--text-main);
+            font-weight: 500;
+        }
+
+        .num-col {
+            color: var(--text-muted);
+            font-weight: 700;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .qual-badge {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background-color: var(--primary-light);
+            color: var(--primary);
+            border: 1px solid #bfdbfe;
+            font-weight: 700;
+            font-size: 12px;
+            padding: 4px 10px;
             border-radius: 8px;
-            line-height: 1.6;
+            white-space: nowrap;
+        }
+
+        .price {
+            color: var(--primary);
+            font-weight: 800;
+            font-size: 14.5px;
+            font-variant-numeric: tabular-nums;
+            white-space: nowrap;
+        }
+
+        /* --- EMPTY & ERROR & NOTE --- */
+        .empty {
+            padding: 36px 24px;
+            background: var(--primary-light);
+            border: 1px dashed #93c5fd;
+            color: var(--text-muted);
+            border-radius: 14px;
+            text-align: center;
+            line-height: 1.65;
+        }
+
+        .empty strong {
+            display: block;
+            color: var(--dark);
+            font-size: 15.5px;
+            margin-bottom: 6px;
         }
 
         .error {
-            margin-bottom: 20px;
-            padding: 15px;
-            background: #fee2e2;
+            margin-bottom: 22px;
+            padding: 15px 18px;
+            background: #fef2f2;
+            border: 1px solid #fecaca;
             color: #b91c1c;
-            border-radius: 8px;
+            border-radius: 12px;
+            font-size: 14px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 10px;
         }
 
         .note {
-            margin-top: 20px;
-            padding: 15px;
-            background: #eff6ff;
-            color: #475569;
-            border-radius: 8px;
+            margin-top: 24px;
+            padding: 15px 18px;
+            background: var(--primary-light);
+            border: 1px solid #dbeafe;
+            color: var(--text-muted);
+            border-radius: 12px;
             font-size: 13px;
-            line-height: 1.7;
+            line-height: 1.65;
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
         }
 
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(16px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* --- RESPONSIVE --- */
         @media (max-width: 768px) {
             nav {
                 flex-direction: column;
-                gap: 18px;
+                gap: 15px;
+                padding: 16px 5%;
             }
 
             .nav-links {
                 flex-wrap: wrap;
                 justify-content: center;
-                gap: 15px;
+                gap: 16px;
+            }
+
+            .heading h1 {
+                font-size: 30px;
             }
 
             .form-grid {
@@ -207,7 +424,8 @@
 
             .form-card,
             .result-card {
-                padding: 22px;
+                padding: 24px 20px;
+                border-radius: 18px;
             }
         }
     </style>
@@ -215,35 +433,50 @@
 
 <body>
 
+    <!-- NAVBAR -->
     <nav>
-        <div class="logo">HOMEINTEL.</div>
+        <a href="/" class="logo">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                <polyline points="9 22 9 12 15 12 15 22"></polyline>
+            </svg>
+            HOME<span>INTEL.</span>
+        </a>
 
         <div class="nav-links">
             <a href="/">Beranda</a>
             <a href="{% url 'prediksi' %}">Prediksi</a>
             <a href="{% url 'dashboard' %}">Dashboard</a>
-            <a href="{% url 'rekomendasi' %}">Rekomendasi</a>
+            <a href="{% url 'rekomendasi' %}" class="active">Rekomendasi</a>
             <a href="{% url 'riwayat' %}">Riwayat</a>
         </div>
     </nav>
 
+    <!-- MAIN CONTENT -->
     <main class="container">
 
         <div class="heading">
-            <h1>Rekomendasi Rumah</h1>
+            <div class="badge">Smart Property Filter</div>
+            <h1>Rekomendasi <span>Rumah</span></h1>
             <p>
-                Temukan rumah berdasarkan kriteria dan kebutuhan
-                yang kamu inginkan menggunakan dataset HOMEINTEL.
+                Temukan rumah berdasarkan kriteria dan kebutuhan yang kamu inginkan menggunakan dataset HOMEINTEL.
             </p>
         </div>
 
         <div class="form-card">
 
-            <h2>Masukkan Kriteria Rumah</h2>
+            <div class="card-title-row">
+                <h2>Masukkan Kriteria Rumah</h2>
+            </div>
 
             {% if error %}
                 <div class="error">
-                    {{ error }}
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <line x1="12" y1="8" x2="12" y2="12"></line>
+                        <line x1="12" y1="16" x2="12.01" y2="16"></line>
+                    </svg>
+                    <span>{{ error }}</span>
                 </div>
             {% endif %}
 
@@ -253,53 +486,80 @@
                 <div class="form-grid">
 
                     <div class="form-group">
-                        <label>Harga Minimum (USD)</label>
+                        <label>
+                            Harga Minimum
+                            <span class="label-hint">USD</span>
+                        </label>
                         <input type="number" name="harga_min"
-                               min="0" step="any" required>
+                               placeholder="Contoh: 120000" min="0" step="any" required>
                     </div>
 
                     <div class="form-group">
-                        <label>Harga Maksimum (USD)</label>
+                        <label>
+                            Harga Maksimum
+                            <span class="label-hint">USD</span>
+                        </label>
                         <input type="number" name="harga_max"
-                               min="0" step="any" required>
+                               placeholder="Contoh: 250000" min="0" step="any" required>
                     </div>
 
                     <div class="form-group">
-                        <label>Kualitas Minimum (1-10)</label>
+                        <label>
+                            Kualitas Minimum
+                            <span class="label-hint">Skala 1–10</span>
+                        </label>
                         <input type="number" name="kualitas"
-                               min="1" max="10" required>
+                               placeholder="Contoh: 6" min="1" max="10" required>
                     </div>
 
                     <div class="form-group">
-                        <label>Luas Bangunan Minimum (sq ft)</label>
+                        <label>
+                            Luas Bangunan Minimum
+                            <span class="label-hint">sq ft</span>
+                        </label>
                         <input type="number" name="luas_bangunan"
-                               min="1" step="any" required>
+                               placeholder="Contoh: 1500" min="1" step="any" required>
                     </div>
 
                     <div class="form-group">
-                        <label>Jumlah Kamar Tidur Minimum</label>
+                        <label>
+                            Jumlah Kamar Tidur Minimum
+                            <span class="label-hint">Kamar</span>
+                        </label>
                         <input type="number" name="kamar_tidur"
-                               min="0" required>
+                               placeholder="Contoh: 3" min="0" required>
                     </div>
 
                     <div class="form-group">
-                        <label>Kapasitas Garasi Minimum</label>
+                        <label>
+                            Kapasitas Garasi Minimum
+                            <span class="label-hint">Mobil</span>
+                        </label>
                         <input type="number" name="garasi"
-                               min="0" required>
+                               placeholder="Contoh: 2" min="0" required>
                     </div>
 
                 </div>
 
                 <button type="submit">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                    </svg>
                     Cari Rekomendasi Rumah
                 </button>
 
             </form>
 
             <div class="note">
-                Sistem akan mencari rumah dari dataset berdasarkan
-                kriteria yang dimasukkan. Harga menggunakan USD
-                dan luas bangunan menggunakan square feet (sq ft).
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0; margin-top: 1px;">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <line x1="12" y1="16" x2="12" y2="12"></line>
+                    <line x1="12" y1="8" x2="12.01" y2="8"></line>
+                </svg>
+                <p>
+                    Sistem akan mencari rumah dari dataset berdasarkan kriteria yang dimasukkan. Harga menggunakan USD dan luas bangunan menggunakan square feet (sq ft).
+                </p>
             </div>
 
         </div>
@@ -308,13 +568,14 @@
 
             <div class="result-card">
 
-                <h2>Hasil Rekomendasi Rumah</h2>
+                <div class="card-title-row">
+                    <h2>Hasil Rekomendasi Rumah</h2>
+                </div>
 
                 {% if hasil_rekomendasi %}
 
                     <p class="result-info">
-                        Berikut rumah yang sesuai dengan kriteria
-                        pencarian kamu.
+                        Berikut rumah yang sesuai dengan kriteria pencarian kamu.
                     </p>
 
                     <div class="table-wrapper">
@@ -336,9 +597,9 @@
                             <tbody>
                                 {% for rumah in hasil_rekomendasi %}
                                     <tr>
-                                        <td>{{ forloop.counter }}</td>
+                                        <td class="num-col">{{ forloop.counter }}</td>
                                         <td>{{ rumah.Neighborhood }}</td>
-                                        <td>{{ rumah.OverallQual }}/10</td>
+                                        <td><span class="qual-badge">{{ rumah.OverallQual }}/10</span></td>
                                         <td>{{ rumah.GrLivArea }} sq ft</td>
                                         <td>{{ rumah.BedroomAbvGr }}</td>
                                         <td>{{ rumah.GarageCars }}</td>
@@ -357,9 +618,8 @@
                 {% else %}
 
                     <div class="empty">
-                        Tidak ditemukan rumah yang sesuai dengan
-                        seluruh kriteria. Silakan coba ubah
-                        kriteria pencarian.
+                        <strong>Tidak ditemukan rumah yang cocok</strong>
+                        Tidak ditemukan rumah yang sesuai dengan seluruh kriteria. Silakan coba ubah kriteria pencarian.
                     </div>
 
                 {% endif %}
