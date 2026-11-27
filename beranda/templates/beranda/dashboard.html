@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Statistik - HOMEINTEL</title>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f5f7fb;
+            color: #1e293b;
+        }
+
+        nav {
+            background: white;
+            padding: 22px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            color: #2563eb;
+            font-size: 25px;
+            font-weight: bold;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+        }
+
+        nav a {
+            color: #475569;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        nav a:hover {
+            color: #2563eb;
+        }
+
+        .container {
+            max-width: 1150px;
+            margin: 45px auto;
+            padding: 0 20px;
+        }
+
+        .heading {
+            margin-bottom: 30px;
+        }
+
+        .heading h1 {
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+
+        .heading p {
+            color: #64748b;
+        }
+
+        .stats-container {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.04);
+        }
+
+        .stat-card p {
+            color: #64748b;
+            font-size: 14px;
+            margin-bottom: 15px;
+        }
+
+        .stat-card h2 {
+            color: #2563eb;
+            font-size: 25px;
+        }
+
+        .chart-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .chart-card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.04);
+            min-width: 0;
+        }
+
+        .chart-card h2 {
+            font-size: 18px;
+            margin-bottom: 10px;
+        }
+
+        .chart-card p {
+            color: #64748b;
+            font-size: 13px;
+            margin-bottom: 20px;
+        }
+
+        .chart-wrapper {
+            position: relative;
+            height: 300px;
+        }
+
+        .info-card {
+            background: white;
+            padding: 30px;
+            margin-top: 30px;
+            border-radius: 12px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.04);
+        }
+
+        .info-card h2 {
+            margin-bottom: 15px;
+        }
+
+        .info-card p {
+            color: #64748b;
+            line-height: 1.8;
+        }
+
+        .note {
+            margin-top: 20px;
+            padding: 15px;
+            background: #eff6ff;
+            border-radius: 8px;
+            color: #475569;
+            line-height: 1.6;
+            font-size: 13px;
+        }
+
+        @media (max-width: 850px) {
+            .stats-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .chart-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            nav {
+                flex-direction: column;
+                gap: 18px;
+            }
+
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 15px;
+            }
+        }
+
+        @media (max-width: 500px) {
+            .stats-container {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        <div class="logo">HOMEINTEL.</div>
+
+        <div class="nav-links">
+            <a href="/">Beranda</a>
+            <a href="{% url 'prediksi' %}">Prediksi</a>
+            <a href="{% url 'dashboard' %}">Dashboard</a>
+            <a href="{% url 'riwayat' %}">Riwayat</a>
+        </div>
+    </nav>
+
+    <main class="container">
+
+        <div class="heading">
+            <h1>Dashboard Statistik</h1>
+            <p>
+                Ringkasan informasi data properti yang digunakan
+                dalam sistem HOMEINTEL.
+            </p>
+        </div>
+
+        <div class="stats-container">
+
+            <div class="stat-card">
+                <p>Jumlah Data Rumah</p>
+                <h2>{{ jumlah_rumah }}</h2>
+            </div>
+
+            <div class="stat-card">
+                <p>Rata-rata Harga Rumah</p>
+                <h2>{{ rata_rata }}</h2>
+            </div>
+
+            <div class="stat-card">
+                <p>Harga Tertinggi</p>
+                <h2>{{ harga_tertinggi }}</h2>
+            </div>
+
+            <div class="stat-card">
+                <p>Harga Terendah</p>
+                <h2>{{ harga_terendah }}</h2>
+            </div>
+
+        </div>
+
+        <!-- Grafik Statistik -->
+        <div class="chart-container">
+
+            <div class="chart-card">
+                <h2>Harga Berdasarkan Kualitas Rumah</h2>
+                <p>Rata-rata harga jual berdasarkan kualitas rumah.</p>
+
+                <div class="chart-wrapper">
+                    <canvas id="grafikKualitas"></canvas>
+                </div>
+            </div>
+
+            <div class="chart-card">
+                <h2>Distribusi Harga Rumah</h2>
+                <p>Jumlah rumah berdasarkan kelompok harga jual.</p>
+
+                <div class="chart-wrapper">
+                    <canvas id="grafikHarga"></canvas>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="info-card">
+            <h2>Informasi Dataset</h2>
+
+            <p>
+                HOMEINTEL menggunakan dataset House Prices
+                dari Ames, Iowa, Amerika Serikat. Dataset ini
+                berisi karakteristik rumah dan harga jualnya.
+                Data tersebut digunakan untuk analisis serta
+                pelatihan model prediksi harga rumah menggunakan
+                algoritma Random Forest Regression.
+            </p>
+
+            <div class="note">
+                Catatan: Harga ditampilkan dalam USD dan luas
+                properti menggunakan satuan square feet (sq ft).
+                Hasil analisis mengikuti karakteristik dataset
+                yang digunakan.
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Data grafik dari Django -->
+    {{ label_kualitas|json_script:"label-kualitas" }}
+    {{ data_kualitas|json_script:"data-kualitas" }}
+    {{ label_harga|json_script:"label-harga" }}
+    {{ data_distribusi|json_script:"data-distribusi" }}
+
+    <script>
+        // Mengambil data grafik dari Django
+        const labelKualitas = JSON.parse(
+            document.getElementById('label-kualitas').textContent
+        );
+
+        const dataKualitas = JSON.parse(
+            document.getElementById('data-kualitas').textContent
+        );
+
+        const labelHarga = JSON.parse(
+            document.getElementById('label-harga').textContent
+        );
+
+        const dataDistribusi = JSON.parse(
+            document.getElementById('data-distribusi').textContent
+        );
+
+        // Grafik 1: Harga berdasarkan kualitas rumah
+        new Chart(document.getElementById('grafikKualitas'), {
+            type: 'bar',
+            data: {
+                labels: labelKualitas,
+                datasets: [{
+                    label: 'Rata-rata Harga Rumah (USD)',
+                    data: dataKualitas,
+                    backgroundColor: '#3b82f6',
+                    borderRadius: 6
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        display: true
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        ticks: {
+                            callback: function(value) {
+                                return '$' + value.toLocaleString('en-US');
+                            }
+                        }
+                    },
+                    x: {
+                        title: {
+                            display: true,
+                            text: 'Kualitas Rumah (1-10)'
+                        }
+                    }
+                }
+            }
+        });
+
+        // Grafik 2: Distribusi harga rumah
+        new Chart(document.getElementById('grafikHarga'), {
+            type: 'doughnut',
+            data: {
+                labels: labelHarga,
+                datasets: [{
+                    label: 'Jumlah Rumah',
+                    data: dataDistribusi,
+                    backgroundColor: [
+                        '#2563eb',
+                        '#3b82f6',
+                        '#60a5fa',
+                        '#93c5fd',
+                        '#bfdbfe',
+                        '#dbeafe'
+                    ],
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        position: 'bottom'
+                    }
+                }
+            }
+        });
+    </script>
+
+</body>
+</html>

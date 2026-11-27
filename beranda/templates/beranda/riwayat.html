@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Riwayat Prediksi - HOMEINTEL</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f5f7fb;
+            color: #1e293b;
+        }
+
+        nav {
+            background: white;
+            padding: 22px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            color: #2563eb;
+            font-size: 25px;
+            font-weight: bold;
+        }
+
+        nav a {
+            color: #475569;
+            text-decoration: none;
+            margin-left: 20px;
+        }
+
+        nav a:hover {
+            color: #2563eb;
+        }
+
+        .container {
+            max-width: 1150px;
+            margin: 45px auto;
+            padding: 0 20px;
+        }
+
+        .heading {
+            margin-bottom: 30px;
+        }
+
+        .heading h1 {
+            font-size: 30px;
+            margin-bottom: 10px;
+        }
+
+        .heading p {
+            color: #64748b;
+        }
+
+        .table-card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.04);
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 850px;
+        }
+
+        th, td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #e2e8f0;
+            font-size: 14px;
+        }
+
+        th {
+            background: #eff6ff;
+            color: #1e40af;
+        }
+
+        td {
+            color: #475569;
+        }
+
+        .price {
+            color: #2563eb;
+            font-weight: bold;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 40px;
+            color: #64748b;
+        }
+
+        .button {
+            display: inline-block;
+            margin-top: 25px;
+            padding: 12px 20px;
+            background: #2563eb;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+        }
+
+        .button:hover {
+            background: #1d4ed8;
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        <div class="logo">HOMEINTEL.</div>
+
+        <div>
+            <a href="/">Beranda</a>
+            <a href="{% url 'prediksi' %}">Prediksi</a>
+            <a href="{% url 'dashboard' %}">Dashboard</a>
+            <a href="{% url 'riwayat' %}">Riwayat</a>
+        </div>
+    </nav>
+
+    <main class="container">
+
+        <div class="heading">
+            <h1>Riwayat Prediksi</h1>
+            <p>Daftar hasil prediksi harga rumah yang telah dilakukan.</p>
+        </div>
+
+        <div class="table-card">
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>No.</th>
+                        <th>Tanggal Prediksi</th>
+                        <th>Kualitas</th>
+                        <th>Luas Bangunan</th>
+                        <th>Kamar Tidur</th>
+                        <th>Tahun Dibangun</th>
+                        <th>Hasil Prediksi</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for data in daftar_riwayat %}
+                    <tr>
+                        <td>{{ forloop.counter }}</td>
+                        <td>{{ data.tanggal_prediksi|date:"d-m-Y H:i" }}</td>
+                        <td>{{ data.overall_qual }}</td>
+                        <td>{{ data.gr_liv_area }} sq ft</td>
+                        <td>{{ data.bedroom_abv_gr }}</td>
+                        <td>{{ data.year_built }}</td>
+                        <td class="price">${{ data.hasil_prediksi|floatformat:2 }}</td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="7" class="empty">
+                            Belum ada riwayat prediksi.
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+
+            <a href="{% url 'prediksi' %}" class="button">
+                Buat Prediksi Baru
+            </a>
+
+        </div>
+
+    </main>
+
+</body>
+</html>

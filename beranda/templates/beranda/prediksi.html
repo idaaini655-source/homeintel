@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prediksi Harga Rumah - HOMEINTEL</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f5f7fb;
+            color: #1e293b;
+        }
+
+        nav {
+            background: white;
+            padding: 22px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            color: #2563eb;
+            font-size: 25px;
+            font-weight: bold;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+        }
+
+        nav a {
+            color: #475569;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        nav a:hover {
+            color: #2563eb;
+        }
+
+        .container {
+            max-width: 850px;
+            margin: 50px auto;
+            padding: 0 20px;
+        }
+
+        .heading {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .heading h1 {
+            font-size: 32px;
+            margin-bottom: 12px;
+        }
+
+        .heading p {
+            color: #64748b;
+            line-height: 1.6;
+        }
+
+        .form-card {
+            background: white;
+            padding: 35px;
+            border-radius: 15px;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.05);
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 22px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 9px;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #cbd5e1;
+            border-radius: 7px;
+            font-size: 15px;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: #2563eb;
+        }
+
+        button {
+            width: 100%;
+            margin-top: 30px;
+            padding: 15px;
+            border: none;
+            border-radius: 8px;
+            background: #2563eb;
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #1d4ed8;
+        }
+
+        .result {
+            margin-top: 25px;
+            padding: 25px;
+            background: #eff6ff;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .result h2 {
+            color: #2563eb;
+            margin: 12px 0;
+            font-size: 30px;
+        }
+
+        .error {
+            margin-top: 20px;
+            padding: 15px;
+            background: #fee2e2;
+            color: #b91c1c;
+            border-radius: 8px;
+        }
+
+        .note {
+            margin-top: 20px;
+            color: #64748b;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        @media (max-width: 768px) {
+            nav {
+                flex-direction: column;
+                gap: 18px;
+            }
+
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 15px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .form-card {
+                padding: 22px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        <div class="logo">HOMEINTEL.</div>
+
+        <div class="nav-links">
+            <a href="/">Beranda</a>
+            <a href="{% url 'prediksi' %}">Prediksi</a>
+            <a href="{% url 'dashboard' %}">Dashboard</a>
+            <a href="{% url 'riwayat' %}">Riwayat</a>
+        </div>
+    </nav>
+
+    <div class="container">
+
+        <div class="heading">
+            <h1>Prediksi Harga Rumah</h1>
+            <p>
+                Masukkan karakteristik rumah untuk mendapatkan
+                perkiraan harga menggunakan Machine Learning.
+            </p>
+        </div>
+
+        <div class="form-card">
+
+            <form method="POST">
+                {% csrf_token %}
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+                        <label>Kualitas Rumah (1-10)</label>
+                        <input type="number" name="overall_qual"
+                               min="1" max="10" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Luas Bangunan (sq ft)</label>
+                        <input type="number" name="gr_liv_area"
+                               min="1" step="any" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Kapasitas Garasi (Mobil)</label>
+                        <input type="number" name="garage_cars"
+                               min="0" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Luas Basement (sq ft)</label>
+                        <input type="number" name="total_bsmt_sf"
+                               min="0" step="any" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Jumlah Kamar Mandi</label>
+                        <input type="number" name="full_bath"
+                               min="0" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Tahun Pembangunan</label>
+                        <input type="number" name="year_built"
+                               min="1800" max="2026" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Luas Tanah (sq ft)</label>
+                        <input type="number" name="lot_area"
+                               min="1" step="any" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Jumlah Kamar Tidur</label>
+                        <input type="number" name="bedroom_abv_gr"
+                               min="0" required>
+                    </div>
+
+                </div>
+
+                <button type="submit">
+                    Prediksi Harga Rumah
+                </button>
+
+            </form>
+
+            {% if hasil_prediksi %}
+                <div class="result">
+                    <p>Perkiraan Harga Rumah</p>
+                    <h2>{{ hasil_prediksi }}</h2>
+                    <p>Hasil prediksi berdasarkan model Random Forest Regression.</p>
+                </div>
+            {% endif %}
+
+            {% if error %}
+                <div class="error">
+                    {{ error }}
+                </div>
+            {% endif %}
+
+            <p class="note">
+                Catatan: Dataset HOMEINTEL menggunakan data perumahan
+                Ames, Iowa, Amerika Serikat. Satuan luas adalah square feet
+                (sq ft) dan hasil prediksi menggunakan USD.
+            </p>
+
+        </div>
+    </div>
+
+</body>
+</html>
